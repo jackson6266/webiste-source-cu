@@ -8,7 +8,7 @@
       name="viewport"
     />
     <meta
-      content="#202622"
+      content="#131517"
       name="theme-color"
     />
     <title>CU MainWerk | Innenausbau &amp; Modernisierung in Aschaffenburg</title>
@@ -49,19 +49,12 @@
       property="og:image"
     />
     <link
-      as="font"
-      crossorigin=""
-      href="assets/fonts/manrope-variable.ttf"
-      rel="preload"
-      type="font/ttf"
-    />
-    <link
-      href="style.css?v=restore-brand-3"
+      href="style.css?v=werk-1"
       rel="stylesheet"
     />
     <script
       defer=""
-      src="script.js?v=20260915-slideshow"
+      src="script.js?v=werk-1"
     ></script>
     <noscript
       ><style>
@@ -70,9 +63,12 @@
           display: none !important;
         }
         @media (max-width: 900px) {
-          .site-header {
+          .home-page .site-header {
             height: auto;
             position: relative;
+          }
+          .home-page .header-request {
+            display: none;
           }
           .header-row {
             flex-wrap: wrap;
@@ -139,8 +135,21 @@
       content="CU MainWerk – Ihr Projekt. Unser Handwerk."
       name="twitter:image:alt"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="images/scene/morgen.webp"
+    />
+    <link
+      rel="stylesheet"
+      href="assets/werk.css?v=3"
+    />
+    <script
+      defer
+      src="assets/motion.js?v=3"
+    ></script>
   </head>
-  <body>
+  <body class="home-page">
     <a
       class="skip-link"
       href="#inhalt"
@@ -162,6 +171,7 @@
           aria-controls="main-nav"
           aria-expanded="false"
           class="menu-toggle"
+          aria-label="Menü"
           type="button"
         >
           <span>Menü</span
@@ -171,368 +181,209 @@
           ></span>
         </button>
         <nav
-          aria-label="Hauptnavigation"
-          class="main-nav"
           id="main-nav"
+          class="main-nav"
+          aria-label="Hauptnavigation"
         >
-          <a href="#leistungen">Leistungen</a><a href="#referenzen">Unsere Arbeit</a
-          ><a href="#ueber-uns">Über uns</a
-          ><a
-            class="nav-cta"
+          <a href="#leistungen">Leistungen</a>
+          <a href="#referenzen">Projekte</a>
+          <a href="#ueber-uns">Über uns</a>
+          <a href="#fragen">FAQ</a>
+          <a
             href="#kontakt"
+            class="nav-cta"
             >Projekt anfragen
             <svg
-              aria-hidden="true"
+              class="ui-icon"
+              viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.6"
-              viewBox="0 0 24 24"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
             >
-              <path d="M5 12h14M12 5l7 7-7 7"></path></svg
+              <path d="M5 19 19 5M5 5h14v14"></path></svg
           ></a>
         </nav>
+        <a
+          href="#kontakt"
+          class="header-request"
+          >Projekt anfragen
+          <span
+            ><svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M5 19 19 5M5 5h14v14"></path></svg></span
+        ></a>
       </div>
     </header>
     <main id="inhalt">
       <section
         class="hero"
         id="start"
+        aria-label="CU MainWerk"
       >
-        <div class="shell hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot"></span> Goldbach · Aschaffenburg · Umgebung
-            </p>
-            <h1>Aus Räumen<br />wird <span>Zuhause.</span></h1>
-            <p class="hero-description">
-              Innenausbau, Modernisierung und Montage.<br />Mit klarem Blick für Ihr Projekt – und
-              einem hohen Anspruch an unsere Arbeit.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="button"
-                href="#kontakt"
-                >Ihr Projekt beginnt hier
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7"></path></svg></a
-              ><a
-                class="quiet-link"
-                href="#referenzen"
-                >Unsere Arbeit entdecken
-                <span aria-hidden="true"
-                  ><svg
-                    aria-hidden="true"
-                    class="ui-icon icon-arrow-down-left"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.6"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M19 5L5 19M5 5v14h14"></path></svg></span
-              ></a>
-            </div>
-            <div class="hero-signature">
-              <span>CU</span>
-              <p>Ihr Projekt.<br /><strong>Unser Handwerk.</strong></p>
-            </div>
+        <div class="stage">
+          <picture
+            class="poster"
+            aria-hidden="true"
+          >
+            <source
+              media="(max-aspect-ratio: 1/1)"
+              srcset="images/scene/kran-mobil.webp"
+            />
+            <source
+              media="(max-aspect-ratio: 3/2)"
+              srcset="images/scene/kran-tablet.webp"
+            />
+            <source
+              media="(min-aspect-ratio: 2/1)"
+              srcset="images/scene/kran-breit.webp"
+            />
+            <img
+              alt=""
+              src="images/scene/kran.webp"
+              fetchpriority="high"
+              width="1600"
+              height="900"
+            />
+          </picture>
+          <canvas
+            id="construction"
+            aria-hidden="true"
+          ></canvas>
+          <div
+            class="shutter"
+            aria-hidden="true"
+          ></div>
+          <div class="identity">
+            <h1 class="sr-only">
+              CU MainWerk – Innenausbau, Sanierung und Montage im Raum Aschaffenburg
+            </h1>
+            <p>Innenausbau <i></i> Sanierung <i></i> Montage</p>
           </div>
           <div
-            aria-label="Einblicke in unsere Projekte"
-            aria-roledescription="Karussell"
-            class="hero-visual"
-            data-slideshow=""
-            role="region"
+            class="scene-text"
+            aria-hidden="true"
+            hidden
           >
-            <img
-              alt="Helle Wände und großformatige Bodenfliesen im neu geöffneten Wohnbereich."
-              aria-hidden="false"
-              class="hero-photo hero-slide is-active"
-              data-title="Neue Wohnräume"
-              decoding="async"
-              fetchpriority="high"
-              height="1600"
-              loading="eager"
-              sizes="(max-width:700px) 92vw, (max-width:1100px) 45vw, 560px"
-              src="images/projekte/wohnraeume-feinschliff-01-wohnraum-boden-wand-1200.webp"
-              srcset="
-                images/projekte/wohnraeume-feinschliff-01-wohnraum-boden-wand-560.webp   560w,
-                images/projekte/wohnraeume-feinschliff-01-wohnraum-boden-wand-1200.webp 1200w
-              "
-              width="1200"
-            /><img
-              alt="Der neue Duschbereich mit Glasabtrennung, Regendusche und schlankem Heizkörper."
-              aria-hidden="true"
-              class="hero-photo hero-slide"
-              data-src="images/projekte/badsanierung-komplett-nachher-1200.webp"
-              data-srcset="images/projekte/badsanierung-komplett-nachher-560.webp 560w, images/projekte/badsanierung-komplett-nachher-1200.webp 1200w"
-              data-title="Badsanierung"
-              decoding="async"
-              fetchpriority="low"
-              height="1600"
-              loading="eager"
-              sizes="(max-width:700px) 92vw, (max-width:1100px) 45vw, 560px"
-              width="1200"
-            /><img
-              alt="Neu montiertes WC mit Betätigungsplatte und wandintegriertem Zubehörmodul."
-              aria-hidden="true"
-              class="hero-photo hero-slide"
-              data-src="images/projekte/gaeste-wc-sanierung-06-neuaufbau-wc-1200.webp"
-              data-srcset="images/projekte/gaeste-wc-sanierung-06-neuaufbau-wc-560.webp 560w, images/projekte/gaeste-wc-sanierung-06-neuaufbau-wc-1200.webp 1200w"
-              data-title="Gäste-WC"
-              decoding="async"
-              fetchpriority="low"
-              height="1600"
-              loading="eager"
-              sizes="(max-width:700px) 92vw, (max-width:1100px) 45vw, 560px"
-              width="1200"
-            /><img
-              alt="Wandbündige weiße Tür mit schwarzen Beschlägen im modernisierten Flur"
-              aria-hidden="true"
-              class="hero-photo hero-slide"
-              data-src="images/projekte/flur-wandbuendige-tueren-06-detail-wandbuendige-tuer-1200.webp"
-              data-srcset="images/projekte/flur-wandbuendige-tueren-06-detail-wandbuendige-tuer-560.webp 560w, images/projekte/flur-wandbuendige-tueren-06-detail-wandbuendige-tuer-1200.webp 1200w"
-              data-title="Wandbündige Türen"
-              decoding="async"
-              fetchpriority="low"
-              height="1600"
-              loading="eager"
-              sizes="(max-width:700px) 92vw, (max-width:1100px) 45vw, 560px"
-              width="1200"
-            />
-            <div class="photo-corner">
-              <span
-                aria-hidden="true"
-                class="corner-mark"
-                ><svg
-                  aria-hidden="true"
-                  class="ui-icon icon-arrow-up-right"
-                  fill="none"
-                  focusable="false"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.6"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M5 19L19 5M5 5h14v14"></path></svg></span
-              ><span>Räume mit<br />neuer Perspektive.</span>
-            </div>
-            <a
-              class="hero-image-caption"
-              href="#referenzen"
-              ><span>Einblicke in unsere Arbeit</span
-              ><span
-                ><span data-slide-caption="">01 / Neue Wohnräume</span
-                ><svg
-                  aria-hidden="true"
-                  class="ui-icon icon-arrow-up-right"
-                  fill="none"
-                  focusable="false"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.6"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M5 19L19 5M5 5h14v14"></path></svg></span
-            ></a>
-            <div
-              class="slideshow-controls"
-              hidden=""
-            >
-              <div
-                aria-label="Bild auswählen"
-                class="slideshow-dots"
-                role="group"
-              >
-                <button
-                  aria-current="true"
-                  aria-label="Bild 1: Neue Wohnräume"
-                  data-slide="0"
-                  type="button"
-                >
-                  <span></span></button
-                ><button
-                  aria-current="false"
-                  aria-label="Bild 2: Badsanierung"
-                  data-slide="1"
-                  type="button"
-                >
-                  <span></span></button
-                ><button
-                  aria-current="false"
-                  aria-label="Bild 3: Gäste-WC"
-                  data-slide="2"
-                  type="button"
-                >
-                  <span></span></button
-                ><button
-                  aria-current="false"
-                  aria-label="Bild 4: Wandbündige Türen"
-                  data-slide="3"
-                  type="button"
-                >
-                  <span></span>
-                </button>
-              </div>
-              <div class="slideshow-buttons">
-                <button
-                  aria-label="Vorheriges Bild"
-                  data-slide-prev=""
-                  type="button"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="ui-icon"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M14 5l-7 7 7 7"></path>
-                  </svg></button
-                ><button
-                  aria-label="Slideshow pausieren"
-                  aria-pressed="true"
-                  data-slide-toggle=""
-                  type="button"
-                >
-                  <span data-pause-icon=""
-                    ><svg
-                      aria-hidden="true"
-                      class="ui-icon"
-                      fill="none"
-                      focusable="false"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 5v14M16 5v14"></path></svg></span
-                  ><span
-                    data-play-icon=""
-                    hidden=""
-                    ><svg
-                      aria-hidden="true"
-                      class="ui-icon"
-                      fill="none"
-                      focusable="false"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 4l12 8-12 8Z"></path></svg
-                  ></span></button
-                ><button
-                  aria-label="Nächstes Bild"
-                  data-slide-next=""
-                  type="button"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="ui-icon"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M10 5l7 7-7 7"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <span></span>
+            <p></p>
           </div>
-        </div>
-        <div class="shell hero-bottom">
-          <span>Qualität vor Quantität.</span><span>Persönlich. Sorgfältig. Lösungsorientiert.</span
-          ><a
-            aria-label="Leistungen entdecken"
-            href="#leistungen"
-            >Entdecken
-            <svg
-              aria-hidden="true"
-              class="ui-icon icon-arrow-down"
-              fill="none"
-              focusable="false"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.6"
-              viewBox="0 0 24 24"
+          <div class="stage-controls">
+            <div class="location">
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
+                ></path></svg
+              ><span>Goldbach <br />Raum Aschaffenburg</span>
+            </div>
+            <button
+              type="button"
+              class="play-story"
+              hidden
             >
-              <path d="M12 4v16M5 13l7 7 7-7"></path></svg
-          ></a>
+              <span class="play-circle"
+                ><svg
+                  class="play-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M8 5l11 7-11 7Z"></path></svg
+                ><svg
+                  class="pause-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M8 5v14M16 5v14"></path></svg
+              ></span>
+              <span class="play-label">Film abspielen</span>
+            </button>
+            <a
+              class="skip-story"
+              href="#referenzen"
+              >Zu den Projekten
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 4v16m-7-7 7 7 7-7"></path></svg
+            ></a>
+          </div>
+          <div
+            class="progress"
+            aria-hidden="true"
+          ></div>
         </div>
       </section>
       <section
-        aria-label="Unser Anspruch"
-        class="trust-strip"
+        class="numbers"
+        aria-label="CU MainWerk in Zahlen"
       >
-        <div class="shell trust-grid">
-          <p>
-            <span
-              aria-hidden="true"
-              class="tiny-mark"
-              ><svg
-                aria-hidden="true"
-                class="ui-icon icon-spark"
-                fill="none"
-                focusable="false"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.6"
-                viewBox="0 0 24 24"
+        <div class="shell">
+          <div class="number-row">
+            <p>
+              <strong><span data-goal="63">63</span><em>+</em></strong
+              ><span>Zufriedene Kunden</span>
+            </p>
+            <p>
+              <strong><span data-goal="30">30</span><em>+</em></strong
+              ><span
+                >Partnerfirmen aus<br />
+                verschiedenen Fachbereichen</span
               >
-                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg></span
-            ><span>Ein Ansprechpartner.<br /><strong>Von der Idee zur Umsetzung.</strong></span>
-          </p>
-          <p>
-            <span
-              aria-hidden="true"
-              class="tiny-mark"
-              ><svg
-                aria-hidden="true"
-                class="ui-icon icon-spark"
-                fill="none"
-                focusable="false"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.6"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg></span
-            ><span>In der Region zu Hause.<br /><strong>Rund 50 km um Aschaffenburg.</strong></span>
-          </p>
-          <p>
-            <span
-              aria-hidden="true"
-              class="tiny-mark"
-              ><svg
-                aria-hidden="true"
-                class="ui-icon icon-spark"
-                fill="none"
-                focusable="false"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.6"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg></span
-            ><span>Privat oder gewerblich.<br /><strong>Passend zu Ihrem Vorhaben.</strong></span>
-          </p>
+            </p>
+            <p data-radius>
+              <strong><span data-goal="50">50</span><em class="unit"> km</em></strong
+              ><span>Rund um Aschaffenburg</span>
+            </p>
+            <p
+              data-preview-count
+              hidden
+            >
+              <strong><span data-today></span><i></i></strong
+              ><span>Anfragen heute <small>Demo · Beispielwert</small></span>
+            </p>
+          </div>
         </div>
       </section>
       <section
@@ -542,12 +393,12 @@
         <div class="shell">
           <div class="section-head">
             <div>
-              <p class="eyebrow">01 / Was wir für Sie tun</p>
-              <h2>Viel vor?<br /><span>Wir packen es an.</span></h2>
+              <p class="eyebrow">01 / CU MainWerk</p>
+              <h2>Unsere Leistungen<span>.</span></h2>
             </div>
             <p>
-              Ob ein einzelner Raum oder ein größeres Vorhaben: Wir verbinden praktische Lösungen
-              mit sauberer Ausführung und klaren Absprachen.
+              Vom neuen Boden bis zum kompletten Umbau begleiten wir private und gewerbliche
+              Projekte in Goldbach, Aschaffenburg und Umgebung.
             </p>
           </div>
           <div class="services-grid">
@@ -559,7 +410,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -568,7 +419,7 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path d="M3 4h18v16H3z M3 9h12v11 M9 9v5H3 M15 4v5 M15 15h6"></path></svg
                 ></span>
               </div>
               <h3>Innenausbau &amp; Modernisierung</h3>
@@ -598,7 +449,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -607,7 +458,9 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path
+                      d="M3 13v7h10 M2 11l10-9 9 8 M17 13l-6 6 3 3 6-6 M14.5 10.5l8 8 M15 11c2-2 4-2 6 0"
+                    ></path></svg
                 ></span>
               </div>
               <h3>Sanierung &amp; Umbau</h3>
@@ -637,7 +490,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -646,7 +499,7 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path d="M3 21h18 M5 21V3h14v18 M8 21V6l8 2v13 M13 14h.3"></path></svg
                 ></span>
               </div>
               <h3>Montage &amp; Bauelemente</h3>
@@ -676,7 +529,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -685,7 +538,9 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path
+                      d="M2 21h20 M7 21v-4 M7 4 2 12h2l-3 5h12l-3-5h2z M17 21v-7 M17 2l-4 7h1l-2 5h10l-2-5h1z"
+                    ></path></svg
                 ></span>
               </div>
               <h3>Außenanlagen</h3>
@@ -715,7 +570,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -724,7 +579,9 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path
+                      d="M4 20v-6a4 4 0 0 1 4-4h8a2 2 0 1 0 0-4h-5 M4 17h4v4H2v-4h2 M11 4v4 M7 5h4 M7 7h4 M9 14h8a3 3 0 1 1 0 6h-4"
+                    ></path></svg
                 ></span>
               </div>
               <h3>Bauvorbereitung</h3>
@@ -754,7 +611,7 @@
                   class="tiny-mark"
                   ><svg
                     aria-hidden="true"
-                    class="ui-icon icon-spark"
+                    class="ui-icon service-icon"
                     fill="none"
                     focusable="false"
                     stroke="currentColor"
@@ -763,7 +620,7 @@
                     stroke-width="1.6"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"></path></svg
+                    <path d="M8 5H5v16h14V5h-3 M8 3h8v4H8z M8 13l3 3 5-6"></path></svg
                 ></span>
               </div>
               <h3>Projektbegleitung</h3>
@@ -799,12 +656,12 @@
         <div class="shell">
           <div class="section-head">
             <div>
-              <p class="eyebrow">02 / Echte Projekte. Sichtbare Veränderung.</p>
-              <h2>Vom ersten Eingriff<br /><span>bis zum letzten Detail.</span></h2>
+              <p class="eyebrow">02 / Vorher und nachher</p>
+              <h2>Unsere Projekte<span>.</span></h2>
             </div>
             <p>
-              Unsere Baustellen erzählen die Geschichte hinter dem Ergebnis. Entdecken Sie Vorher
-              und Nachher – und die Arbeit dazwischen.
+              Ziehen Sie den Regler über das Foto, um den Raum vor und nach dem Umbau zu
+              vergleichen. In den Bildserien sehen Sie, wie wir dabei vorgegangen sind.
             </p>
           </div>
           <div class="comparison-grid">
@@ -1040,6 +897,13 @@
                 Sanierung</button
               ><button
                 aria-pressed="false"
+                data-filter="bad"
+                type="button"
+              >
+                Bad &amp; WC
+              </button>
+              <button
+                aria-pressed="false"
                 data-filter="innenausbau"
                 type="button"
               >
@@ -1231,6 +1095,7 @@
             <article
               class="project-story"
               id="projekt-duschbad-modernisierung"
+              data-bath=""
               data-category="sanierung"
             >
               <div class="story-cover">
@@ -1819,6 +1684,7 @@
               class="project-story"
               data-category="sanierung"
               id="projekt-bad"
+              data-bath=""
             >
               <div class="story-cover">
                 <a
@@ -2382,6 +2248,7 @@
               class="project-story"
               data-category="sanierung"
               id="projekt-gaeste-wc"
+              data-bath=""
             >
               <div class="story-cover">
                 <a
@@ -3830,14 +3697,13 @@
             <p class="eyebrow">03 / Das ist CU MainWerk</p>
             <h2>Gutes Handwerk<br />beginnt mit<br /><span>gutem Zuhören.</span></h2>
             <p>
-              Wir sind CU MainWerk – Demirel &amp; Er GbR aus Goldbach. Wir begleiten private und
-              gewerbliche Bauvorhaben im Raum Aschaffenburg: direkt, strukturiert und mit Blick für
-              das Ganze.
+              Wir sind Zafer Can Demirel und Ufuk Er von CU MainWerk aus Goldbach. Wir begleiten
+              private und gewerbliche Bauvorhaben im Raum Aschaffenburg.
             </p>
             <p>
-              Für uns zählt nicht nur das Ergebnis. Auch der Weg dorthin soll stimmen: mit
-              verständlichen Absprachen, einem ordentlichen Arbeitsumfeld und Lösungen, die zu Ihrem
-              Projekt passen.
+              Für Arbeiten, die mehrere Gewerke erfordern, greifen wir auf ein Netzwerk von über 30
+              Partnerfirmen aus verschiedenen Fachbereichen zurück. Wir stimmen die einzelnen
+              Schritte ab und bleiben Ihre Ansprechpartner.
             </p>
             <div class="founders">
               <span>Zafer Can Demirel &amp; Ufuk Er</span
@@ -3864,7 +3730,7 @@
           <div class="section-head">
             <div>
               <p class="eyebrow">04 / Von der Idee zum Ergebnis</p>
-              <h2>Ein klarer Weg.<br /><span>Schritt für Schritt.</span></h2>
+              <h2>So läuft Ihr Projekt ab<span>.</span></h2>
             </div>
             <p>
               Sie erzählen uns, was Sie vorhaben. Gemeinsam klären wir, wie daraus ein stimmiges
@@ -3908,8 +3774,8 @@
             <p class="eyebrow">05 / Ihr nächster Schritt</p>
             <h2>Was haben<br />Sie <span>vor?</span></h2>
             <p>
-              Ein neuer Raum. Ein frischer Anfang.<br />Oder eine Idee, die endlich Wirklichkeit
-              werden soll. Erzählen Sie uns davon.
+              Wo liegt Ihr Projekt und was möchten Sie verändern? Beschreiben Sie kurz den aktuellen
+              Zustand und Ihr Ziel.
             </p>
             <a
               class="contact-email"
@@ -3976,6 +3842,31 @@
                   type="text"
                 />
               </div>
+              <div
+                class="reference-choice"
+                hidden
+              >
+                <span>Projektbeispiel <strong data-example-label></strong></span>
+                <input
+                  type="hidden"
+                  name="Projektbeispiel"
+                  disabled
+                />
+                <button
+                  type="button"
+                  aria-label="Projektbeispiel entfernen"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 5l14 14M19 5L5 19" />
+                  </svg>
+                </button>
+              </div>
               <div class="form-grid">
                 <div class="field">
                   <label for="name">Ihr Name *</label
@@ -4033,7 +3924,7 @@
                     required=""
                   />
                 </div>
-                <div class="field field-full">
+                <div class="field">
                   <label for="telefon">Telefon <span>(optional)</span></label
                   ><input
                     autocomplete="tel"
@@ -4044,6 +3935,16 @@
                     type="tel"
                   />
                 </div>
+                <div class="field">
+                  <label for="zeitraum">Wunschzeitraum <span>(optional)</span></label>
+                  <input
+                    id="zeitraum"
+                    name="zeitraum"
+                    type="text"
+                    maxlength="80"
+                    placeholder="z. B. im Frühjahr"
+                  />
+                </div>
                 <div class="field field-full">
                   <label for="message">Ihr Vorhaben *</label
                   ><textarea
@@ -4052,7 +3953,7 @@
                     maxlength="4000"
                     minlength="20"
                     name="message"
-                    placeholder="Was möchten Sie verändern? Hilfreich sind Umfang, aktueller Zustand und Ihr gewünschter Zeitraum."
+                    placeholder="z. B. Wir möchten die Badewanne durch eine bodengleiche Dusche ersetzen."
                     required=""
                     rows="4"
                   ></textarea
@@ -4120,11 +4021,14 @@
           </div>
         </div>
       </section>
-      <section class="section faq-section">
+      <section
+        id="fragen"
+        class="section faq-section"
+      >
         <div class="shell faq-grid">
           <div>
             <p class="eyebrow">Gut zu wissen</p>
-            <h2>Noch eine<br /><span>Frage offen?</span></h2>
+            <h2>Häufige Fragen<span>.</span></h2>
           </div>
           <div class="faq-list">
             <details>
@@ -4239,7 +4143,7 @@
         </div>
         <div class="footer-links">
           <span>Entdecken</span><a href="#leistungen">Unsere Leistungen</a
-          ><a href="#referenzen">Unsere Arbeit</a><a href="#kontakt">Kontakt aufnehmen</a>
+          ><a href="#referenzen">Projekte</a><a href="#kontakt">Kontakt aufnehmen</a>
         </div>
         <div class="footer-links">
           <span>Hier sind wir zu Hause</span>
@@ -4380,6 +4284,20 @@
         </svg></button
       ><img alt="" />
       <p></p>
+      <a
+        class="example-link"
+        href="#kontakt"
+        >Ähnliches Projekt anfragen
+        <svg
+          class="ui-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path d="M5 19L19 5M5 5h14v14" /></svg
+      ></a>
       <div class="lightbox-navigation">
         <button
           aria-label="Vorheriges Projektbild"

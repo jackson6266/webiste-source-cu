@@ -53,8 +53,77 @@
     updateSticky();
   });
 
+  const numbers = one(".number-row");
+  if (numbers) {
+    // Sample inquiries are explicitly marked and limited to local previews.
+    const local =
+      location.protocol === "file:" ||
+      ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    if (local) {
+      one("[data-radius]").hidden = true;
+      one("[data-preview-count]").hidden = false;
+      const date = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" });
+      // Reproduce the same sample on each device, reshuffling the whole range every 11 days.
+      function sampleOrder(block) {
+        const values = Array.from({ length: 11 }, (_, i) => i + 3);
+        let state = Math.imul(block, 1013904223);
+        for (let i = values.length - 1; i > 0; i--) {
+          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+          const j = Math.floor((state / 4294967296) * (i + 1));
+          [values[i], values[j]] = [values[j], values[i]];
+        }
+        return values;
+      }
+      function showSample() {
+        const day = Date.parse(date.format(new Date())) / 86400000;
+        const block = Math.floor(day / 11);
+        const values = sampleOrder(block);
+        if (values[0] === sampleOrder(block - 1)[10]) {
+          [values[0], values[1]] = [values[1], values[0]];
+        }
+        one("[data-today]").textContent = values[day % values.length];
+      }
+      showSample();
+      setInterval(showSample, 60000);
+      document.addEventListener("visibilitychange", showSample);
+    }
+    if (
+      "IntersectionObserver" in window &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          const started = performance.now();
+          const counters = all("[data-goal]", numbers);
+          function increment(t) {
+            const progress = Math.min(1, Math.max(0, (t - started) / 1000));
+            counters.forEach((el) => {
+              el.textContent = Math.round(Number(el.dataset.goal) * (1 - (1 - progress) ** 3));
+            });
+            if (progress < 1) requestAnimationFrame(increment);
+          }
+          requestAnimationFrame(increment);
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(numbers);
+    }
+  }
+  const choice = one(".reference-choice");
+  function chooseExample(story) {
+    if (!choice) return;
+    const value = story ? one(".story-copy .eyebrow", story).textContent.trim() : "";
+    choice.hidden = !value;
+    one("input", choice).value = value;
+    one("input", choice).disabled = !value;
+    one("[data-example-label]", choice).textContent = value;
+  }
+  one(".reference-choice button")?.addEventListener("click", () => chooseExample(null));
   all("[data-service]").forEach((link) =>
     link.addEventListener("click", () => {
+      chooseExample(null);
       const select = one("#bereich");
       if (select) select.value = link.dataset.service;
     }),
@@ -130,99 +199,6 @@
     });
     update();
   });
-  const slideshow = one("[data-slideshow]");
-  if (slideshow) {
-    const slides = all(".hero-slide", slideshow);
-    const dots = all("[data-slide]", slideshow);
-    const toggle = one("[data-slide-toggle]", slideshow);
-    const caption = one("[data-slide-caption]", slideshow);
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let index = 0;
-    let paused = motion.matches;
-    let hovered = false;
-    let visible = true;
-    let timer;
-    let request = 0;
-    const load = (slide) => {
-      if (slide.dataset.src) {
-        slide.srcset = slide.dataset.srcset;
-        slide.src = slide.dataset.src;
-        delete slide.dataset.src;
-      }
-      return slide
-        .decode()
-        .then(() => true)
-        .catch(() => false);
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!paused && !hovered && visible && !document.hidden)
-        timer = setTimeout(() => show(index + 1), 5500);
-    };
-    const syncToggle = () => {
-      toggle.setAttribute("aria-label", paused ? "Slideshow abspielen" : "Slideshow pausieren");
-      toggle.setAttribute("aria-pressed", String(!paused));
-      one("[data-play-icon]", toggle).hidden = !paused;
-      one("[data-pause-icon]", toggle).hidden = paused;
-    };
-    const show = async (next) => {
-      clearTimeout(timer);
-      const id = ++request;
-      next = (next + slides.length) % slides.length;
-      const loaded = await load(slides[next]);
-      if (id !== request) return;
-      if (loaded) {
-        index = next;
-        slides.forEach((slide, i) => {
-          slide.classList.toggle("is-active", i === index);
-          slide.setAttribute("aria-hidden", String(i !== index));
-        });
-        dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
-        caption.textContent = `${String(index + 1).padStart(2, "0")} / ${slides[index].dataset.title}`;
-        load(slides[(index + 1) % slides.length]);
-      }
-      schedule();
-    };
-    dots.forEach((dot) => dot.addEventListener("click", () => show(Number(dot.dataset.slide))));
-    one("[data-slide-prev]", slideshow).addEventListener("click", () => show(index - 1));
-    one("[data-slide-next]", slideshow).addEventListener("click", () => show(index + 1));
-    toggle.addEventListener("click", () => {
-      paused = !paused;
-      syncToggle();
-      schedule();
-    });
-    slideshow.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") {
-        hovered = true;
-        schedule();
-      }
-    });
-    slideshow.addEventListener("pointerleave", () => {
-      hovered = false;
-      schedule();
-    });
-    slideshow.addEventListener("focusin", (event) => {
-      if (event.target === toggle) return;
-      paused = true;
-      syncToggle();
-      schedule();
-    });
-    document.addEventListener("visibilitychange", schedule);
-    motion.addEventListener("change", () => {
-      paused = motion.matches;
-      syncToggle();
-      schedule();
-    });
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        schedule();
-      }).observe(slideshow);
-    one(".slideshow-controls", slideshow).hidden = false;
-    syncToggle();
-    load(slides[1]);
-    schedule();
-  }
   const filters = one(".filters");
   if (filters) {
     filters.hidden = false;
@@ -234,7 +210,9 @@
         let count = 0;
         all("[data-category]").forEach((tile) => {
           tile.hidden =
-            button.dataset.filter !== "all" && tile.dataset.category !== button.dataset.filter;
+            button.dataset.filter === "bad"
+              ? !tile.hasAttribute("data-bath")
+              : button.dataset.filter !== "all" && tile.dataset.category !== button.dataset.filter;
           if (!tile.hidden) count++;
         });
         one("#filter-status").textContent =
@@ -275,8 +253,44 @@
         dialog.showModal();
       }),
     );
+    one(".example-link", dialog).addEventListener("click", () => {
+      const story = opener?.closest(".project-story");
+      if (story) {
+        const categories = {
+          innenausbau: "Innenausbau",
+          sanierung: "Sanierungsprojekt",
+          montage: "Fenster / Türen / Tore",
+        };
+        one("#bereich").value = categories[story.dataset.category] || "";
+        chooseExample(story);
+      }
+      dialog.close();
+      opener = null;
+      one("#name").focus({ preventScroll: true });
+    });
     one("[data-photo-prev]", dialog)?.addEventListener("click", () => step(-1));
     one("[data-photo-next]", dialog)?.addEventListener("click", () => step(1));
+    // Keep pinch zoom and vertical scrolling native.
+    const photo = one("img", dialog);
+    let touch;
+    photo.addEventListener(
+      "touchstart",
+      (event) => {
+        touch = event.touches.length === 1 ? event.touches[0] : null;
+      },
+      { passive: true },
+    );
+    photo.addEventListener(
+      "touchend",
+      (event) => {
+        if (!touch || pictures.length < 2) return;
+        const dx = event.changedTouches[0].clientX - touch.clientX;
+        const dy = event.changedTouches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1);
+        touch = null;
+      },
+      { passive: true },
+    );
     dialog.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
@@ -377,12 +391,12 @@
           : currentChoice === "declined"
             ? "Aktuelle Auswahl: Nur notwendige Funktionen."
             : "";
-      one("[data-cookie-close]", banner).hidden = !currentChoice;
+      one("[data-cookie-close]", banner).hidden = false;
     };
     const applyChoice = (choice) => {
       currentChoice = choice;
       analytics(choice === "accepted");
-      banner.hidden = Boolean(choice);
+      banner.hidden = true;
       describeChoice();
       updateSticky();
     };
@@ -417,14 +431,13 @@
       }),
     );
     const closeSettings = () => {
-      if (!currentChoice) return;
       banner.hidden = true;
       consentOpener?.focus({ preventScroll: true });
       updateSticky();
     };
     one("[data-cookie-close]", banner).addEventListener("click", closeSettings);
     banner.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && currentChoice) {
+      if (event.key === "Escape") {
         event.preventDefault();
         closeSettings();
       }

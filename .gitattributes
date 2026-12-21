@@ -1,0 +1,8 @@
+*.bin binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+assets/motion.js -whitespace linguist-generated=true
+_entwicklung/lokal.js linguist-generated=true
